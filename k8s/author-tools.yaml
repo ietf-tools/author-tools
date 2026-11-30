@@ -17,6 +17,7 @@ spec:
         app: author-tools
         workload: app
     spec:
+      automountServiceAccountToken: false
       securityContext:
         fsGroup: 33
         runAsUser: 33
