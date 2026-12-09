@@ -25,7 +25,7 @@ GEM
     net-http-persistent (4.0.8)
       connection_pool (>= 2.2.4, < 4)
     ostruct (0.6.3)
-    rexml (3.4.5)
+    rexml (3.4.6)
     unicode-blocks (1.12.0)
     unicode-name (1.15.1)
       unicode-types (~> 1.12)
