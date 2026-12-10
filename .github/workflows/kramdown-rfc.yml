@@ -20,14 +20,25 @@ jobs:
           gem install bundler:4.0.10
           bundle update --all
 
-    - name: Check for changes
-      id: diff
+    - name: Check for kramdown-rfc update
+      id: kramdown
       run: |
-          git diff --exit-code Gemfile.lock || echo "has_changes=true" >> $GITHUB_OUTPUT
+          get_version() { sed -n 's/^    kramdown-rfc (\(.*\))$/\1/p'; }
+          old=$(git show HEAD:Gemfile.lock | get_version)
+          new=$(get_version < Gemfile.lock)
+          if [ -z "$old" ] || [ -z "$new" ]; then
+            echo "::error::Could not find kramdown-rfc version in Gemfile.lock"
+            exit 1
+          fi
+          echo "kramdown-rfc: $old -> $new"
+          echo "version=$new" >> "$GITHUB_OUTPUT"
+          if [ "$old" != "$new" ]; then
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          fi
 
     - name: Create Pull Request
-      if: steps.diff.outputs.has_changes == 'true'
+      if: steps.kramdown.outputs.updated == 'true'
       uses: peter-evans/create-pull-request@v8
       with:
-        title: 'New kramdown-rfc release'
-        commit-message: 'chore(deps): Bump up kramdown-rfc'
+        title: 'New kramdown-rfc release ${{ steps.kramdown.outputs.version }}'
+        commit-message: 'chore(deps): Bump up kramdown-rfc to ${{ steps.kramdown.outputs.version }}'
