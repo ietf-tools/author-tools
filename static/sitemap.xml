@@ -27,7 +27,15 @@
       <priority>1.00</priority>
     </url>
     <url>
-      <loc>https://author-tools.ietf.org/clean_svg_ids</loc>
+      <loc>https://author-tools.ietf.org/clean-svg-ids</loc>
+      <priority>1.00</priority>
+    </url>
+    <url>
+      <loc>https://author-tools.ietf.org/yang</loc>
+      <priority>1.00</priority>
+    </url>
+    <url>
+      <loc>https://author-tools.ietf.org/rfcdiff</loc>
       <priority>1.00</priority>
     </url>
     <url>
