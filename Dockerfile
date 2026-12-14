@@ -40,12 +40,11 @@ RUN apt-get update && \
     apt-get clean -y
 
 # Install required fonts
-RUN mkdir -p /var/www/.fonts/opentype /tmp/fonts && \
+RUN mkdir -p /usr/local/share/fonts/opentype /tmp/fonts && \
     wget -q -O /tmp/fonts.tar.gz https://github.com/ietf-tools/xml2rfc-fonts/archive/refs/tags/3.23.0.tar.gz && \
     tar zxf /tmp/fonts.tar.gz -C /tmp/fonts && \
-    mv /tmp/fonts/*/noto/* /var/www/.fonts/opentype/ && \
-    mv /tmp/fonts/*/roboto_mono/* /var/www/.fonts/opentype/ && \
-    chown -R www-data:0 /var/www/.fonts && \
+    mv /tmp/fonts/*/noto/* /usr/local/share/fonts/opentype/ && \
+    mv /tmp/fonts/*/roboto_mono/* /usr/local/share/fonts/opentype/ && \
     rm -rf /tmp/fonts.tar.gz /tmp/fonts/ && \
     fc-cache -f
 
@@ -127,12 +126,10 @@ RUN mkdir -p tmp && \
 # cache configuration
 RUN mkdir -p /tmp/cache/xml2rfc && \
     mkdir -p /tmp/cache/refcache && \
-    mkdir -p /tmp/cache/fontconfig && \
     mkdir /var/www/.cache && \
     ln -sf /tmp/cache/xml2rfc /var/cache/xml2rfc && \
     chown -R www-data:0 /tmp/cache /var/www/.cache
 ENV KRAMDOWN_REFCACHEDIR=/tmp/cache/refcache
-ENV XDG_CACHE_HOME=/tmp/cache
 
 # yin yang
 WORKDIR /usr/src/app/
