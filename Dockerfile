@@ -40,12 +40,11 @@ RUN apt-get update && \
     apt-get clean -y
 
 # Install required fonts
-RUN mkdir -p /var/www/.fonts/opentype /tmp/fonts && \
+RUN mkdir -p /usr/local/share/fonts/opentype /tmp/fonts && \
     wget -q -O /tmp/fonts.tar.gz https://github.com/ietf-tools/xml2rfc-fonts/archive/refs/tags/3.23.0.tar.gz && \
     tar zxf /tmp/fonts.tar.gz -C /tmp/fonts && \
-    mv /tmp/fonts/*/noto/* /var/www/.fonts/opentype/ && \
-    mv /tmp/fonts/*/roboto_mono/* /var/www/.fonts/opentype/ && \
-    chown -R www-data:0 /var/www/.fonts && \
+    mv /tmp/fonts/*/noto/* /usr/local/share/fonts/opentype/ && \
+    mv /tmp/fonts/*/roboto_mono/* /usr/local/share/fonts/opentype/ && \
     rm -rf /tmp/fonts.tar.gz /tmp/fonts/ && \
     fc-cache -f
 
