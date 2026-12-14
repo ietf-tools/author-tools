@@ -86,4 +86,4 @@ class TestUtilsYang(TestCase):
         pyang, errors = validate_yang("".join([TEMPORARY_DATA_DIR, TEST_YANG_ERROR]))
 
         self.assertNotIn(TEMPORARY_DATA_DIR, errors)
-        self.assertNotIn(TEST_YANG_ERROR, errors)
+        self.assertIn(f"{TEST_YANG_ERROR}:", errors)

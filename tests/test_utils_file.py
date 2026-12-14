@@ -18,6 +18,7 @@ from at.utils.file import (
     save_file,
     save_file_from_text,
     save_file_from_url,
+    secure_yang_filename,
     ALLOWED_EXTENSIONS,
     ALLOWED_EXTENSIONS_BY_PROCESS,
     DownloadError,
@@ -106,6 +107,27 @@ class TestUtilsFile(TestCase):
                 dir_path, file_path = save_file(file_object, TEMPORARY_DATA_DIR)
                 self.assertTrue(Path(dir_path).exists())
                 self.assertTrue(Path(file_path).exists())
+
+    def test_secure_yang_filename(self):
+        filenames = {
+            "ietf-foo@2024-01-01.yang": "ietf-foo@2024-01-01.yang",
+            "ietf-foo.yang": "ietf-foo.yang",
+            "../../ietf-foo@2024-01-01.yang": "ietf-foo@2024-01-01.yang",
+            "ietf-foo@../../2024-01-01.yang": "ietf-foo@2024-01-01.yang",
+            "ietf-foo@2024@01-01.yang": "ietf-foo@202401-01.yang",
+        }
+        for filename, expected in filenames.items():
+            self.assertEqual(secure_yang_filename(filename), expected)
+
+    def test_save_file_with_sanitize(self):
+        filename = "ietf-foo@2024-01-01.yang"
+        with open("".join([TEST_DATA_DIR, TEST_TEXT_DRAFT]), "rb") as file:
+            file_object = FileStorage(file, filename=filename)
+            _, file_path = save_file(
+                file_object, TEMPORARY_DATA_DIR, sanitize=secure_yang_filename
+            )
+            self.assertTrue(file_path.endswith(f"/{filename}"))
+            self.assertTrue(Path(file_path).exists())
 
     @given(text())
     def test_save_file_from_text(self, text):
