@@ -67,12 +67,20 @@ def get_file(filename):
     return "/".join(filename.split("/")[-2:])
 
 
-def save_file(file, upload_dir):
+def secure_yang_filename(filename):
+    """Returns a secure version of a YANG filename
+    Keeps the "@" separator between module name and revision date
+    (RFC 7950 Section 5.2)"""
+
+    return "@".join(secure_filename(part) for part in filename.split("@", 1))
+
+
+def save_file(file, upload_dir, sanitize=secure_filename):
     """Save given file and returns path"""
     dir_path = path.join(upload_dir, str(uuid4()))
     mkdir(dir_path, mode=DIR_MODE)
 
-    filename = path.join(dir_path, secure_filename(file.filename))
+    filename = path.join(dir_path, sanitize(file.filename))
     file.save(filename)
 
     return (dir_path, filename)

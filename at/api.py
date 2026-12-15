@@ -15,6 +15,7 @@ from at.utils.file import (
     get_name_with_revision,
     save_file,
     save_file_from_text,
+    secure_yang_filename,
     DownloadError,
 )
 from at.utils.iddiff import get_id_diff, IddiffError
@@ -512,7 +513,9 @@ def yang_validate():
 
     file = request.files["file"]
 
-    _, filename = save_file(file, current_app.config["UPLOAD_DIR"])
+    _, filename = save_file(
+        file, current_app.config["UPLOAD_DIR"], sanitize=secure_yang_filename
+    )
 
     ietf = str(request.values.get("ietf", "true")).lower() != "false"
     verbose = str(request.values.get("verbose", "true")).lower() != "false"

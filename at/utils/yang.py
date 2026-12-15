@@ -1,4 +1,5 @@
 from logging import getLogger
+from os import path
 
 from at.utils.runner import proc_run, RunnerError
 
@@ -26,7 +27,10 @@ def validate_yang(filename, ietf=True, verbose=True, strict=False, logger=getLog
     pyang = ""
 
     if output and output.stderr:
-        errors = output.stderr.decode("utf-8", errors="ignore").replace(filename, "")
+        # replace internal file path with the filename
+        errors = output.stderr.decode("utf-8", errors="ignore").replace(
+            filename, path.basename(filename)
+        )
 
     if output and output.stdout:
         pyang = output.stdout.decode("utf-8", errors="ignore")
